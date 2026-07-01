@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+service Catalogo {
+  rpc Query (QueryRequest) returns (QueryResponse);
+  rpc Update (UpdateRequest) returns (UpdateResponse);
+  // Atomically checks stock and decrements in a single lock-held operation.
+  // Prevents the check-then-act race condition in concurrent Buy requests.
+  rpc BuyAtomic (BuyRequest) returns (BuyResponse);
+}
+
+service Pedidos {
+  rpc Buy (BuyRequest) returns (BuyResponse);
+}
+
+service FrontEnd {
+  rpc Search (SearchRequest) returns (SearchResponse);
+  rpc Lookup (LookupRequest) returns (LookupResponse);
+  rpc Buy (BuyRequest) returns (BuyResponse);
+}
+
+message QueryRequest {
+  string topic = 1;
+  int32 item_number = 2;
+}
+
+message QueryResponse {
+  repeated Book books = 1;
+}
+
+message UpdateRequest {
+  int32 item_number = 1;
+  int32 qty = 2;
+}
+
+message UpdateResponse {
+  bool success = 1;
+}
+
+message BuyRequest {
+  int32 item_number = 1;
+}
+
+message BuyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message SearchRequest {
+  string topic = 1;
+}
+
+message SearchResponse {
+  repeated int32 item_numbers = 1;
+}
+
+message LookupRequest {
+  int32 item_number = 1;
+}
+
+message LookupResponse {
+  string name = 1;
+  string topic = 2;
+  int32 stock = 3;
+}
+
+message Book {
+  int32 item_number = 1;
+  string name = 2;
+  string topic = 3;
+  int32 stock = 4;
+}

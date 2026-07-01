@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Generated gRPC stubs — regenerate with grpc_tools.protoc
+# (comment these out if you want to commit the generated files for convenience)
+# minibib_pb2.py
+# minibib_pb2_grpc.py
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
